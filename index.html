@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Mandiri: Fungsi Invers</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+body{font-family:Inter,sans-serif;background:#f8fafc;color:#1e293b}
+.fade{animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-gradient-to-r from-blue-900 via-indigo-800 to-teal-700 text-white shadow-lg">
+<div class="max-w-4xl mx-auto px-4 py-7 flex gap-4 items-center">
+<div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl font-extrabold">f⁻¹</div>
+<div><span class="text-xs uppercase tracking-wider text-teal-200 font-bold">Matematika Kelas XI • Fase F</span><h1 class="text-xl sm:text-2xl font-extrabold mt-1">Latihan Mandiri Terpandu: Fungsi Invers</h1><p class="text-sm text-blue-100 mt-1">SMAS Pasundan 4 Bandung • 5 soal tanpa batas waktu</p></div>
+</div></header>
+<main class="max-w-4xl mx-auto px-4 py-7">
+<section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4">
+<div><h2 class="font-bold text-xl">Latihan Mandiri Terpandu</h2><p class="text-sm text-slate-600 mt-1">Pilih jawaban yang paling tepat. Gunakan tombol Petunjuk jika membutuhkan bantuan.</p></div>
+<div class="rounded-xl bg-blue-50 border border-blue-200 text-blue-700 px-4 py-2 text-sm font-semibold">Progress: <span id="progress">0 / 5</span></div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-slate-100 mt-4 overflow-hidden"><div id="bar" class="h-full bg-gradient-to-r from-blue-600 to-teal-500" style="width:0%"></div></div>
+<div id="success" class="hidden fade mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><b>🎉 Luar biasa! Semua 5 soal sudah dijawab dengan benar.</b><p class="text-sm mt-1">Kamu dapat mengulang latihan jika ingin berlatih kembali.</p><button onclick="resetQuiz()" class="mt-3 px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold">Ulangi Latihan</button></div>
+<div id="questions" class="space-y-5 mt-6"></div>
+</section></main>
+<footer class="text-center text-xs text-slate-500 py-6">Latihan Mandiri Matematika Kelas XI SMA • Materi Fungsi Invers</footer>
+<script>
+const items=[
+{q:'Diketahui fungsi $f(x)=3x-7$. Berapakah nilai dari $f^{-1}(8)$?',o:['3','5','17','25'],a:1,h:'Gunakan sifat $f^{-1}(8)=a$ jika $f(a)=8$. Selesaikan $3a-7=8$.',e:'$f^{-1}(x)=\\frac{x+7}{3}$. Maka $f^{-1}(8)=\\frac{8+7}{3}=5$.'},
+{q:'Rumus fungsi invers dari $g(x)=\\frac{4x-2}{3}$ adalah ...',o:['$\\frac{3x+2}{4}$','$\\frac{3x-2}{4}$','$\\frac{4x+2}{3}$','$\\frac{2x+3}{4}$'],a:0,h:'Misalkan $y=\\frac{4x-2}{3}$, lalu kalikan kedua ruas dengan 3.',e:'$3y=4x-2$ sehingga $4x=3y+2$ dan $x=\\frac{3y+2}{4}$. Jadi $g^{-1}(x)=\\frac{3x+2}{4}$. '},
+{q:'Jika $f(x)=\\frac{3x+5}{2x-1}$, maka $f^{-1}(x)=...$',o:['$\\frac{x+5}{2x-3}$','$\\frac{-x+5}{2x+3}$','$\\frac{2x+5}{3x-1}$','$\\frac{x-5}{2x-3}$'],a:0,h:'Misalkan $y=\\frac{3x+5}{2x-1}$, kemudian pindahkan semua suku yang memuat x ke satu ruas.',e:'Dari $y(2x-1)=3x+5$, diperoleh $x(2y-3)=y+5$. Jadi $f^{-1}(x)=\\frac{x+5}{2x-3}$. '},
+{q:'Titik $P(-2,7)$ terletak pada grafik $y=f(x)$. Titik pada grafik invers $y=f^{-1}(x)$ adalah ...',o:['$(2,-7)$','$(-7,2)$','$(7,-2)$','$(-2,-7)$'],a:2,h:'Grafik fungsi invers menukar posisi absis dan ordinat: $(a,b)$ menjadi $(b,a)$.',e:'Titik $(-2,7)$ ditukar menjadi $(7,-2)$. '},
+{q:'Rumus Celcius ke Fahrenheit adalah $F(C)=\\frac{9}{5}C+32$. Rumus inversnya adalah ...',o:['$C(F)=\\frac{5}{9}(F-32)$','$C(F)=\\frac{5}{9}F-32$','$C(F)=\\frac{9}{5}(F-32)$','$C(F)=\\frac{5}{9}(F+32)$'],a:0,h:'Kurangi kedua ruas dengan 32 terlebih dahulu, lalu kalikan dengan $\\frac{5}{9}$.',e:'$F-32=\\frac{9}{5}C$, sehingga $C=\\frac{5}{9}(F-32)$. '}
+];
+let done=new Set();
+function math(el=document.body){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
+function render(){document.getElementById('questions').innerHTML=items.map((it,i)=>`<article class="rounded-2xl border border-slate-200 p-5 bg-slate-50/60 space-y-4" id="card${i}"><div class="flex justify-between items-center gap-2"><span class="text-xs font-bold rounded-lg bg-indigo-100 text-indigo-800 px-3 py-1.5">Latihan ${i+1}</span><button onclick="hint(${i})" class="text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">💡 Petunjuk</button></div><p class="font-semibold text-slate-900">${it.q}</p><div id="hint${i}" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>Petunjuk:</b> ${it.h}</div><div class="grid sm:grid-cols-2 gap-2">${it.o.map((v,j)=>`<button id="opt${i}_${j}" onclick="answer(${i},${j})" class="text-left rounded-xl border border-slate-300 bg-white px-4 py-3 hover:bg-blue-50"><b class="mr-2">${String.fromCharCode(65+j)}.</b>${v}</button>`).join('')}</div><div id="fb${i}" class="hidden rounded-xl p-4 text-sm"></div></article>`).join('');math(document.getElementById('questions'))}
+function hint(i){document.getElementById('hint'+i).classList.toggle('hidden');math(document.getElementById('hint'+i))}
+function answer(i,j){const it=items[i],fb=document.getElementById('fb'+i);for(let k=0;k<4;k++){const b=document.getElementById('opt'+i+'_'+k);b.classList.remove('border-emerald-500','bg-emerald-50','border-rose-500','bg-rose-50')}if(j===it.a){document.getElementById('opt'+i+'_'+j).classList.add('border-emerald-500','bg-emerald-50');fb.className='rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 fade';fb.innerHTML='<b>✅ Tepat sekali!</b><p class="mt-1"><b>Pembahasan:</b> '+it.e+'</p>';done.add(i)}else{document.getElementById('opt'+i+'_'+j).classList.add('border-rose-500','bg-rose-50');fb.className='rounded-xl p-4 text-sm bg-rose-50 border border-rose-200 text-rose-950 fade';fb.innerHTML='<b>❌ Kurang tepat, coba lagi!</b><p class="mt-1">Periksa kembali langkah pengerjaan atau gunakan tombol Petunjuk.</p>'}math(fb);document.getElementById('progress').textContent=done.size+' / 5';document.getElementById('bar').style.width=(done.size/5*100)+'%';if(done.size===5)document.getElementById('success').classList.remove('hidden')}
+function resetQuiz(){done.clear();document.getElementById('success').classList.add('hidden');document.getElementById('progress').textContent='0 / 5';document.getElementById('bar').style.width='0%';render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('DOMContentLoaded',()=>{render();math()});
+</script>
+</body></html>
